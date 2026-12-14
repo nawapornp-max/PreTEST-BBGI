@@ -10,29 +10,30 @@
   :root{--green:#1f7a4d;--green-d:#14583a;--green-l:#e8f4ed;--ink:#1d2a24;--muted:#5d6b64;--line:#d9e2dc;--bg:#f4f7f5;--warn:#b3261e;--ok:#1f7a4d}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun","Tahoma",sans-serif;line-height:1.6;font-size:17px}
-  header{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;padding:28px 20px 56px}
+  header{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;padding:22px 20px 26px}
   .wrap{max-width:800px;margin:0 auto}
   header .tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:99px;font-size:14px;font-weight:600}
   header h1{margin:10px 0 4px;font-size:26px;line-height:1.35}
   header p{margin:2px 0;opacity:.92}
-  main{margin-top:-34px;padding:0 16px 60px}
+  main{margin-top:16px;padding:0 16px 60px}
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,60,40,.05)}
   .info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .info .full{grid-column:1/-1}
   @media(max-width:600px){.info{grid-template-columns:1fr}}
   label.f{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:4px}
-  input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px}
   input[type=text]:focus{outline:2px solid var(--green);border-color:var(--green)}
   .seg{display:flex;gap:10px;flex-wrap:wrap}
   .seg label{flex:1;min-width:140px;display:flex;gap:8px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
   .seg label:has(input:checked){background:var(--green-l);border-color:var(--green);font-weight:600}
   .seg input{accent-color:var(--green);width:18px;height:18px}
-  .progress{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}
-  .bar{height:8px;background:var(--green-l);border-radius:99px;overflow:hidden}
+  .progress{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:5px 16px 6px}
+  .bar{height:5px;background:var(--green-l);border-radius:99px;overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
-  .ptxt{font-size:13px;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
+  .ptxt{font-size:13px;line-height:1.4;color:var(--muted);margin-bottom:3px;display:flex;justify-content:space-between}
   .sec{margin:26px 4px 10px;font-size:19px;font-weight:700;color:var(--green-d);display:flex;gap:10px;align-items:center}
   .sec span{font-size:13px;font-weight:600;background:var(--green-l);padding:1px 10px;border-radius:99px}
+  .q{scroll-margin-top:60px}
   .q.missing{border-color:var(--warn);box-shadow:0 0 0 2px rgba(179,38,30,.15)}
   .qn{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:14px;border-radius:6px;padding:0 9px;margin-bottom:8px}
   .qt{font-weight:600;margin:0 0 12px}
@@ -58,6 +59,28 @@
   #review{text-align:left;margin-top:18px}
   .rv{padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
   .rv .y{color:var(--ok);font-weight:600}.rv .n{color:var(--warn);font-weight:600}
+  html{-webkit-text-size-adjust:100%}
+  .opt{touch-action:manipulation}
+  @media(max-height:560px){.progress{position:static}}
+  @media(max-width:600px){
+    body{font-size:16px}
+    header{padding:14px 14px 16px}
+    header h1{font-size:20px;margin:6px 0 2px}
+    header p{font-size:13px;line-height:1.45}
+    main{padding:0 10px 40px;margin-top:12px}
+    .card{padding:14px;border-radius:12px}
+    .progress{padding:4px 12px 5px}
+    .ptxt{font-size:12px}
+    .sec{font-size:17px;flex-wrap:wrap;margin:20px 2px 8px}
+    .opt{padding:12px 10px}
+    .seg label{min-width:100%}
+    .score{font-size:52px}
+    button{width:100%;padding:14px}
+    .actions{flex-direction:column}
+  }
+  @media(min-width:601px) and (max-width:1024px){
+    body{font-size:18px} .wrap{max-width:720px} .opt{padding:12px 14px}
+  }
   @media print{header,.progress,.actions,#form{display:none!important}body{background:#fff}#result{display:block!important}}
 </style>
 </head>
