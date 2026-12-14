@@ -88,6 +88,7 @@
   <div class="pct" id="pc"></div>
   <p class="note" id="who"></p>
   <p class="note">ขอบคุณที่ทำแบบทดสอบ ผลนี้จะถูกนำไปเปรียบเทียบกับแบบทดสอบหลังอบรม (Post-test)<br>เฉลยจะอธิบายในระหว่างการอบรม</p>
+  <p class="note" id="sent" style="font-weight:600"></p>
   <div class="actions">
     <button class="primary" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
     <button class="ghost" id="copy">คัดลอกผล</button>
@@ -110,6 +111,8 @@ const QUESTIONS = [
   {q:"หาก Cooling Tower มีการสะสมของตะกรัน (Scaling) บน Fill มากขึ้น ผลกระทบที่อาจเกิดขึ้นคือข้อใด",
    o:["ช่วยเพิ่มประสิทธิภาพการถ่ายเทความร้อน เพราะเพิ่มพื้นที่ผิวของ Fill","ทำให้อัตราการระเหยของน้ำเพิ่มขึ้นเสมอ","ทำให้ความต้านทานการไหลของอากาศเพิ่มขึ้น และประสิทธิภาพการระบายความร้อนมีแนวโน้มลดลง","ทำให้ค่า Wet-bulb Temperature ของอากาศภายนอกสูงขึ้น"],a:2}
 ];
+// วาง URL ของ Web app (Apps Script) ที่นี่ หากเว้นว่างจะไม่ส่งข้อมูลเข้า Google Sheet
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyONkdAugQFm-PnxGyxsNkWUuO3gdwUCPIRHqIY7cP6aZq7_Tb7e1XQNhcVFKocRRns/exec";
 const L = ["ก","ข","ค","ง"];
 const qs = document.getElementById("qs");
 QUESTIONS.forEach((it,i)=>{
@@ -153,6 +156,14 @@ form.addEventListener("submit",e=>{
   document.getElementById("sheet").innerHTML="คำตอบที่เลือก: "+picks.map((p,i)=>`ข้อ ${i+1} = ${p}`).join(" , ");
   document.getElementById("sheet").style.display="block";
   summary=`Pre-test Cooling Tower BBGI\nชื่อ: ${name}\nแผนก: ${dept}\nวันที่: ${now}\nคะแนน: ${score}/5 (${pct}%)\nคำตอบ: ${picks.map((p,i)=>`${i+1}${p}`).join(" ")}`;
+  if(SCRIPT_URL){
+    const payload={"ชื่อ-นามสกุล":name,"แผนก":dept,"คะแนน":score,"เต็ม":QUESTIONS.length,"เปอร์เซ็นต์":pct};
+    picks.forEach((p,i)=>payload["ข้อ "+(i+1)]=p);
+    const st=document.getElementById("sent"); st.textContent="กำลังบันทึกผล…";
+    fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+      .then(r=>r.json()).then(j=>{st.textContent=j.ok?"บันทึกผลลง Google Sheet เรียบร้อย ✓":"บันทึกไม่สำเร็จ: "+j.error;st.style.color=j.ok?"#1f7a4d":"#b3261e"})
+      .catch(()=>{st.textContent="บันทึกไม่สำเร็จ กรุณาแจ้งวิทยากร";st.style.color="#b3261e"});
+  }
   form.style.display="none"; document.getElementById("prog").style.display="none";
   const r=document.getElementById("result"); r.style.display="block";
   window.scrollTo({top:0,behavior:"smooth"});
