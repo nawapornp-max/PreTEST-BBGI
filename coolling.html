@@ -3,33 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pre-test: Cooling Tower – BBGI</title>
+<title>แบบทดสอบความรู้ผู้เข้าอบรม BBGI (Pre-test / Post-test)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --green:#1f7a4d; --green-d:#14583a; --green-l:#e8f4ed;
-    --ink:#1d2a24; --muted:#5d6b64; --line:#d9e2dc; --bg:#f4f7f5; --warn:#b3261e;
-  }
+  :root{--green:#1f7a4d;--green-d:#14583a;--green-l:#e8f4ed;--ink:#1d2a24;--muted:#5d6b64;--line:#d9e2dc;--bg:#f4f7f5;--warn:#b3261e;--ok:#1f7a4d}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Noto Sans Thai","Sarabun","Tahoma",sans-serif;line-height:1.6;font-size:17px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun","Tahoma",sans-serif;line-height:1.6;font-size:17px}
   header{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;padding:28px 20px 56px}
-  .wrap{max-width:780px;margin:0 auto}
-  header .tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:99px;font-size:14px;font-weight:600;letter-spacing:.5px}
-  header h1{margin:10px 0 4px;font-size:28px;line-height:1.3}
-  header p{margin:0;opacity:.9}
+  .wrap{max-width:800px;margin:0 auto}
+  header .tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:99px;font-size:14px;font-weight:600}
+  header h1{margin:10px 0 4px;font-size:26px;line-height:1.35}
+  header p{margin:2px 0;opacity:.92}
   main{margin-top:-34px;padding:0 16px 60px}
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,60,40,.05)}
   .info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .info .full{grid-column:1/-1}
   @media(max-width:600px){.info{grid-template-columns:1fr}}
   label.f{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:4px}
   input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
   input[type=text]:focus{outline:2px solid var(--green);border-color:var(--green)}
+  .seg{display:flex;gap:10px;flex-wrap:wrap}
+  .seg label{flex:1;min-width:140px;display:flex;gap:8px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  .seg label:has(input:checked){background:var(--green-l);border-color:var(--green);font-weight:600}
+  .seg input{accent-color:var(--green);width:18px;height:18px}
   .progress{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}
   .bar{height:8px;background:var(--green-l);border-radius:99px;overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
   .ptxt{font-size:13px;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
+  .sec{margin:26px 4px 10px;font-size:19px;font-weight:700;color:var(--green-d);display:flex;gap:10px;align-items:center}
+  .sec span{font-size:13px;font-weight:600;background:var(--green-l);padding:1px 10px;border-radius:99px}
   .q.missing{border-color:var(--warn);box-shadow:0 0 0 2px rgba(179,38,30,.15)}
   .qn{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:14px;border-radius:6px;padding:0 9px;margin-bottom:8px}
   .qt{font-weight:600;margin:0 0 12px}
@@ -39,6 +42,7 @@
   .opt:has(input:checked){background:var(--green-l);border-color:var(--green)}
   .opt b{color:var(--green-d);min-width:20px}
   button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 26px;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
   .primary{background:var(--green);color:#fff}.primary:hover{background:var(--green-d)}
   .ghost{background:#fff;color:var(--green-d);border:1px solid var(--green)}
   .err{color:var(--warn);font-weight:600;margin:0 0 10px;display:none}
@@ -47,22 +51,26 @@
   .score small{font-size:24px;color:var(--muted);font-weight:500}
   .pct{font-size:20px;margin:6px 0 4px;font-weight:600}
   .note{color:var(--muted);font-size:15px}
+  table.sub{margin:14px auto 0;border-collapse:collapse;font-size:15px;min-width:min(100%,420px)}
+  table.sub td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}
+  table.sub td:last-child{text-align:right;font-weight:600}
   .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-  #sheet{display:none;text-align:left;margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;font-size:15px}
+  #review{text-align:left;margin-top:18px}
+  .rv{padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+  .rv .y{color:var(--ok);font-weight:600}.rv .n{color:var(--warn);font-weight:600}
   @media print{header,.progress,.actions,#form{display:none!important}body{background:#fff}#result{display:block!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <span class="tag">PRE-TEST</span>
-    <h1>แบบทดสอบก่อนอบรม: ความรู้เรื่อง Cooling Tower</h1>
-    <p>การอบรม Cooling Tower สำหรับบุคลากรโรงงาน BBGI</p>
-  </div>
-</header>
+<header><div class="wrap">
+  <span class="tag">PRE-TEST / POST-TEST</span>
+  <h1>แบบทดสอบความรู้ผู้เข้าอบรม</h1>
+  <p>โครงการการเพิ่มประสิทธิภาพกระบวนการกลั่นเอทานอลและการจัดการพลังงานของกระบวนการผลิต</p>
+  <p>16–18 ธันวาคม 2569 | มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</p>
+</div></header>
 
 <div class="progress" id="prog"><div class="wrap">
-  <div class="ptxt"><span>ความคืบหน้า</span><span id="ptxt">ตอบแล้ว 0 / 5 ข้อ</span></div>
+  <div class="ptxt"><span>ความคืบหน้า</span><span id="ptxt"></span></div>
   <div class="bar"><i id="pbar"></i></div>
 </div></div>
 
@@ -70,107 +78,209 @@
 <form id="form" novalidate>
   <div class="card">
     <div class="info">
-      <div><label class="f" for="name">ชื่อ-นามสกุล</label><input type="text" id="name" placeholder="เช่น สมชาย ใจดี"></div>
-      <div><label class="f" for="dept">แผนก / ฝ่าย</label><input type="text" id="dept" placeholder="เช่น Utilities"></div>
+      <div class="full">
+        <label class="f">ประเภทการทดสอบ</label>
+        <div class="seg">
+          <label><input type="radio" name="type" value="ก่อนอบรม (Pre-test)"> ก่อนอบรม</label>
+          <label><input type="radio" name="type" value="หลังอบรม (Post-test)"> หลังอบรม</label>
+        </div>
+      </div>
+      <div><label class="f" for="name">ชื่อ–นามสกุล</label><input type="text" id="name" autocomplete="name"></div>
+      <div><label class="f" for="dept">หน่วยงาน</label><input type="text" id="dept"></div>
     </div>
-    <p class="note" style="margin:14px 0 0">คำชี้แจง: เลือกคำตอบที่ถูกต้องที่สุดเพียง 1 ข้อ ต่อ 1 คำถาม (ทั้งหมด 5 ข้อ ข้อละ 1 คะแนน) แบบทดสอบนี้ใช้วัดพื้นฐานความรู้ก่อนอบรมเท่านั้น</p>
+    <p class="note" style="margin:14px 0 0">คำชี้แจง: เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว ข้อละ 1 คะแนน เวลา 20 นาที (ระบบจับเวลาให้ ไม่ตัดอัตโนมัติ)</p>
   </div>
-
   <div id="qs"></div>
-
-  <p class="err" id="err">กรุณาตอบให้ครบทุกข้อก่อนส่งคำตอบ (ข้อที่ยังไม่ได้ตอบถูกไฮไลต์ไว้)</p>
-  <button type="submit" class="primary">ส่งคำตอบ</button>
+  <p class="err" id="err"></p>
+  <button type="submit" class="primary" id="submit">ส่งคำตอบ</button>
 </form>
 
 <section class="card" id="result">
-  <div class="note">ผลการทำแบบทดสอบก่อนอบรม</div>
-  <div class="score"><span id="sc">0</span><small> / 5</small></div>
+  <div class="note" id="rtype"></div>
+  <div class="score"><span id="sc">0</span><small id="tot"></small></div>
   <div class="pct" id="pc"></div>
   <p class="note" id="who"></p>
-  <p class="note">ขอบคุณที่ทำแบบทดสอบ ผลนี้จะถูกนำไปเปรียบเทียบกับแบบทดสอบหลังอบรม (Post-test)<br>เฉลยจะอธิบายในระหว่างการอบรม</p>
-  <p class="note" id="sent" style="font-weight:600"></p>
+  <table class="sub" id="sub"></table>
+  <p class="note" id="sent" style="font-weight:600;margin-top:14px"></p>
   <div class="actions">
-    <button class="primary" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
-    <button class="ghost" id="copy">คัดลอกผล</button>
+    <button class="primary" id="retry" style="display:none">ลองส่งผลอีกครั้ง</button>
+    <button class="ghost" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
     <button class="ghost" onclick="location.reload()">ทำใหม่</button>
   </div>
-  <div id="sheet"></div>
+  <div id="review"></div>
 </section>
 </div></main>
 
 <script>
-const QUESTIONS = [
-  {q:"อุณหภูมิใดเป็นตัวแปรสำคัญที่ใช้บ่งชี้ขีดจำกัดต่ำสุดทางทฤษฎีของอุณหภูมิน้ำเย็นออกจาก Cooling Tower",
-   o:["Dry-bulb Temperature (DBT)","Wet-bulb Temperature (WBT)","Dew-point Temperature (DPT)","อุณหภูมิน้ำร้อนขาเข้า"],a:1},
-  {q:"Cooling Tower มีอุณหภูมิน้ำร้อนขาเข้า 40°C น้ำเย็นขาออก 30°C และ WBT = 26°C ค่า Cooling Approach เท่ากับเท่าใด",
-   o:["4°C","10°C","14°C","66.7%"],a:0},
-  {q:"หาก Cooling Tower มีค่า COC = 4 หมายความว่าอย่างไร",
-   o:["น้ำสามารถหมุนเวียนได้เพียง 4 รอบ","ต้องระบายน้ำทิ้งทุก 4 ชั่วโมง","น้ำระเหยออกไป 4% ของน้ำทั้งหมด","ความเข้มข้นสารละลายในน้ำหมุนเวียนเป็นประมาณ 4 เท่าของน้ำเติม"],a:3},
-  {q:"หากอัตราการไหลของน้ำ (L) คงที่ แต่เพิ่มอัตราการไหลของอากาศ (G) ผ่าน Cooling Tower ข้อใดถูกต้องที่สุด",
-   o:["ค่า L/G เพิ่มขึ้น และอุณหภูมิน้ำเย็นออกมีแนวโน้มสูงขึ้น","ค่า L/G ลดลง และอุณหภูมิน้ำเย็นออกมีแนวโน้มลดลง","ค่า L/G ไม่เปลี่ยนแปลง เพราะอัตราการไหลของน้ำคงที่","ค่า L/G ลดลง แต่ไม่มีผลต่อการระบายความร้อนของ Cooling Tower"],a:1},
-  {q:"หาก Cooling Tower มีการสะสมของตะกรัน (Scaling) บน Fill มากขึ้น ผลกระทบที่อาจเกิดขึ้นคือข้อใด",
-   o:["ช่วยเพิ่มประสิทธิภาพการถ่ายเทความร้อน เพราะเพิ่มพื้นที่ผิวของ Fill","ทำให้อัตราการระเหยของน้ำเพิ่มขึ้นเสมอ","ทำให้ความต้านทานการไหลของอากาศเพิ่มขึ้น และประสิทธิภาพการระบายความร้อนมีแนวโน้มลดลง","ทำให้ค่า Wet-bulb Temperature ของอากาศภายนอกสูงขึ้น"],a:2}
-];
-// วาง URL ของ Web app (Apps Script) ที่นี่ หากเว้นว่างจะไม่ส่งข้อมูลเข้า Google Sheet
+/* ================= ตั้งค่า ================= */
+// วาง Web app URL จาก Google Apps Script ที่นี่ (ลงท้ายด้วย /exec)
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyONkdAugQFm-PnxGyxsNkWUuO3gdwUCPIRHqIY7cP6aZq7_Tb7e1XQNhcVFKocRRns/exec";
+// true = แสดงเฉลยหลังส่งคำตอบ (แนะนำ false สำหรับ Pre-test)
+const SHOW_ANSWERS = false;
+const TIME_LIMIT_MIN = 20;
+/* ========================================== */
+
+const SECTIONS = [
+ {title:"P–T และ T–x–y Diagram", qs:[
+  ["เมื่อความดันสัมบูรณ์ในหอกลั่นลดลง โดยองค์ประกอบของของเหลวคงเดิม จุดเริ่มเดือดจะเปลี่ยนแปลงอย่างไร?",["สูงขึ้นเพราะไอขยายตัว","ลดลงเพราะความดันไอที่ต้องใช้ในการเดือดต่ำลง","คงเดิมเพราะองค์ประกอบไม่เปลี่ยน","ลดลงเฉพาะกรณีน้ำบริสุทธิ์"],1],
+  ["หากให้ความร้อนแก่สารผสมเอทานอล–น้ำที่เป็นของเหลว ณ ความดันคงที่ จนถึง Bubble Point จะเกิดอะไรขึ้น?",["ของเหลวทั้งหมดกลายเป็นไอทันที","ไอเริ่มควบแน่นเป็นหยดแรก","องค์ประกอบของไอและของเหลวต้องเท่ากัน","เริ่มเกิดฟองไอฟองแรกจากของเหลว"],3],
+  ["ในแผนภาพ T–x–y ที่ความดันคงที่ หากสถานะอยู่ระหว่างเส้น Bubble Point และ Dew Point ควรใช้วิธีใดหาองค์ประกอบของแต่ละเฟส?",["ลากเส้นแนวนอนที่อุณหภูมินั้นไปตัดเส้นสมดุลทั้งสอง","ลากเส้นแนวตั้งแล้วใช้องค์ประกอบรวมแทนทั้งสองเฟส","อ่านเฉพาะเส้น Dew Point เพื่อแทนทั้งสองเฟส","ใช้จุดเดือดของเอทานอลบริสุทธิ์แทนอุณหภูมิสมดุล"],0],
+  ["เมื่อสารผสมเอทานอล–น้ำมีค่า Relative Volatility ของเอทานอลเทียบกับน้ำมากกว่า 1 ข้อใดอธิบายการแยกได้ถูกต้อง?",["น้ำมีแนวโน้มเข้าสู่เฟสไอมากกว่าเอทานอลในเชิงสัมพัทธ์","องค์ประกอบไอและของเหลวเท่ากันเสมอ","ไอที่สมดุลมีสัดส่วนเอทานอลสูงกว่าของเหลว","การกลั่นไม่สามารถเพิ่มความเข้มข้นเอทานอลได้"],2],
+  ["เหตุใดการเพิ่มจำนวนถาดกลั่นจึงไม่สามารถทำให้ผลิตภัณฑ์ส่วนยอดจากน้ำหมักข้ามจุด Azeotrope ด้วยการกลั่นธรรมดาที่ความดันคงที่?",["ที่ Azeotrope น้ำหยุดระเหย","ที่ Azeotrope องค์ประกอบไอและของเหลวเท่ากัน","ที่ Azeotrope ไม่สามารถเกิดการควบแน่นได้","ที่ Azeotrope ความดันไอรวมเป็นศูนย์"],1],
+  ["หากต้องการอธิบายพฤติกรรมไม่อุดมคติของสารผสมเอทานอล–น้ำในการวิเคราะห์ VLE ควรพิจารณาปัจจัยใดเพิ่มเติมจากกฎของ Raoult แบบอุดมคติ?",["เฉพาะจำนวนถาดกลั่น","เฉพาะอัตราการไหลของน้ำหล่อเย็น","เฉพาะปริมาตรของภาชนะ","สัมประสิทธิ์แอกทิวิตี (Activity Coefficient) ของสารในเฟสของเหลว"],3],
+  ["หลังเพิ่มไอน้ำเข้า Reboiler พบว่า ΔP ของหอกลั่นเพิ่มขึ้นมาก อุณหภูมิผันผวน และความบริสุทธิ์ผลิตภัณฑ์ลดลง ควรสงสัยปัญหาใดก่อน?",["Flooding จากภาระการไหลของไอสูงเกินไป","Weeping จากภาระการไหลของไอต่ำเกินไป","การขาดไอน้ำที่ Reboiler เป็นสาเหตุหลัก","การลด Reflux โดยไม่มีการเปลี่ยนแปลงภาระไอ"],0],
+  ["หากน้ำหมักเข้าสู่หอกลั่นในสภาวะ Subcooled Liquid แทน Saturated Liquid โดยอัตราป้อนและองค์ประกอบเท่าเดิม ผลที่คาดได้บริเวณถาดป้อนคือข้อใด?",["สารป้อนทั้งหมดกลายเป็นไอทันที","ไม่มีการเปลี่ยนแปลงการไหลภายในหอ","ไอบางส่วนควบแน่นและภาระของเหลวใต้ถาดป้อนเพิ่มขึ้น","ของเหลวจากด้านบนกลายเป็นไอเพิ่มขึ้นเพราะสารป้อนเย็นลง"],2],
+  ["เมื่อเพิ่ม Reflux Ratio โดยรักษาอัตราการผลิตส่วนยอดคงเดิม และยังอยู่ในช่วงเดินระบบปกติ ผลใดมีแนวโน้มเกิดขึ้น?",["ภาระความร้อนลดลงเสมอ","ความบริสุทธิ์อาจเพิ่มขึ้น แต่ภาระ Reboiler และ Condenser มีแนวโน้มสูงขึ้น","ความบริสุทธิ์เพิ่มข้าม Azeotrope ได้เสมอ","อัตราการไหลภายในหอลดลงทั้งไอและของเหลว"],1],
+  ["เหตุผลหลักที่ใช้ Molecular Sieve 3A ในการกำจัดน้ำออกจากไอเอทานอลคือข้อใด?",["มีช่องเปิดใหญ่กว่า 5A","ทำให้น้ำเกิดปฏิกิริยาเคมีจนหมด","เลือกดูดซับเอทานอลแทนน้ำ","ช่องเปิดเหมาะกับโมเลกุลน้ำและจำกัดการเข้าสู่รูพรุนของเอทานอล"],3],
+  ["จากหลัก Adsorption Isotherm หากเพิ่มอุณหภูมิของ Zeolite 3A โดยความดันย่อยของน้ำคงเดิม ปริมาณน้ำที่ดูดซับ ณ สมดุลมีแนวโน้มอย่างไร?",["ลดลง","เพิ่มขึ้นเสมอ","คงเดิมทุกอุณหภูมิ","เพิ่มขึ้นจนเท่ากับปริมาณน้ำในไอป้อนทั้งหมด"],0],
+  ["ระบบ PSA มีความชื้นผลิตภัณฑ์สูงขึ้นพร้อมกับความดันช่วง Regeneration สูงกว่าปกติ ทั้งที่สภาวะ Adsorption ไม่เปลี่ยน ควรตรวจสอบอะไรเป็นอันดับแรก?",["เพิ่มอุณหภูมิไอป้อนทันที","เปลี่ยน Zeolite ทั้งหมดทันที","ประสิทธิภาพระบบสุญญากาศ การรั่วไหล และการคายซับน้ำ","เพิ่มระยะ Adsorption โดยไม่ตรวจสอบสาเหตุ"],2],
+  ["หากกำหนดขอบเขตประเมินพลังงานเฉพาะระบบกลั่นและ PSA โดยไม่รวม Boiler ข้อมูลใดเหมาะกับ Direct Method มากที่สุด?",["เชื้อเพลิงที่ Boiler ใช้และไอน้ำที่ผลิตจากเชื้อเพลิงเดียวกันรวมกัน","อัตราการใช้ไอน้ำ ผลต่างเอนทัลปีไอน้ำ–คอนเดนเสท และไฟฟ้าที่ใช้ในระบบ","เฉพาะภาระความร้อนที่ Condenser ระบายออก","เฉพาะค่าความร้อนของเอทานอลผลิตภัณฑ์"],1],
+  ["ในการประเมินภาระความร้อนที่ต้องป้อนเข้าสู่ระบบกลั่นและ PSA ด้วย Indirect Method ควรจัดการกับ Condenser Duty อย่างไร?",["รวมเป็นพลังงานความร้อนที่ป้อนเข้าเสมอ","ใช้แทน Reboiler Duty ได้ทุกกรณี","ไม่นำมาพิจารณาแม้ในการวิเคราะห์สมดุลพลังงาน","แยกเป็นภาระความร้อนที่ระบายออก ไม่บวกเป็นความร้อนที่ป้อนเข้า"],3],
+  ["หลังปรับปรุงระบบพบว่าปริมาณไอน้ำต่อชั่วโมงลดลง แต่ปริมาณผลิตเอทานอลต่อชั่วโมงก็ลดลงด้วย วิธีใดเหมาะสมที่สุดในการประเมินผลประหยัด?",["เปรียบเทียบ SEC กับค่าฐานภายใต้คุณภาพผลิตภัณฑ์และสภาวะที่เทียบเคียงกัน","สรุปว่าประสิทธิภาพดีขึ้นทันทีเมื่อไอน้ำลดลง","พิจารณาเฉพาะค่าไฟฟ้าโดยไม่สนใจผลผลิต","ใช้ปริมาณไอน้ำต่อชั่วโมงเพียงอย่างเดียวเป็นเกณฑ์"],0]
+ ]},
+ {title:"Cooling Tower", qs:[
+  ["อุณหภูมิใดเป็นตัวแปรสำคัญที่ใช้บ่งชี้ขีดจำกัดต่ำสุดทางทฤษฎีของอุณหภูมิน้ำเย็นออกจาก Cooling Tower",["Dry-bulb Temperature (DBT)","Wet-bulb Temperature (WBT)","Dew-point Temperature (DPT)","อุณหภูมิน้ำร้อนขาเข้า"],1],
+  ["Cooling Tower มีอุณหภูมิน้ำร้อนขาเข้า 40°C น้ำเย็นขาออก 30°C และ WBT = 26°C ค่า Cooling Approach เท่ากับเท่าใด",["4°C","10°C","14°C","66.7%"],0],
+  ["หาก Cooling Tower มีค่า COC = 4 หมายความว่าอย่างไร",["น้ำสามารถหมุนเวียนได้เพียง 4 รอบ","ต้องระบายน้ำทิ้งทุก 4 ชั่วโมง","น้ำระเหยออกไป 4% ของน้ำทั้งหมด","ความเข้มข้นสารละลายในน้ำหมุนเวียนเป็นประมาณ 4 เท่าของน้ำเติม"],3],
+  ["หากอัตราการไหลของน้ำ (L) คงที่ แต่เพิ่มอัตราการไหลของอากาศ (G) ผ่าน Cooling Tower ข้อใดถูกต้องที่สุด",["ค่า L/G เพิ่มขึ้น และอุณหภูมิน้ำเย็นออกมีแนวโน้มสูงขึ้น","ค่า L/G ลดลง และอุณหภูมิน้ำเย็นออกมีแนวโน้มลดลง","ค่า L/G ไม่เปลี่ยนแปลง เพราะอัตราการไหลของน้ำคงที่","ค่า L/G ลดลง แต่ไม่มีผลต่อการระบายความร้อนของ Cooling Tower"],1],
+  ["หาก Cooling Tower มีการสะสมของตะกรัน (Scaling) บน Fill มากขึ้น ผลกระทบที่อาจเกิดขึ้นคือข้อใด",["ช่วยเพิ่มประสิทธิภาพการถ่ายเทความร้อน เพราะเพิ่มพื้นที่ผิวของ Fill","ทำให้อัตราการระเหยของน้ำเพิ่มขึ้นเสมอ","ทำให้ความต้านทานการไหลของอากาศเพิ่มขึ้น และประสิทธิภาพการระบายความร้อนมีแนวโน้มลดลง","ทำให้ค่า Wet-bulb Temperature ของอากาศภายนอกสูงขึ้น"],2]
+ ]},
+ {title:"เครื่องแลกเปลี่ยนความร้อน (Heat Exchanger)", qs:[
+  ["หน้าที่หลักของเครื่องแลกเปลี่ยนความร้อน (Heat Exchanger) คือข้อใด",["เพิ่มความดันของของไหลในระบบ","ถ่ายเทความร้อนระหว่างของไหลที่มีอุณหภูมิแตกต่างกัน","เพิ่มอัตราการไหลของของไหลในระบบ","แยกสารผสมออกจากกันโดยตรง"],1],
+  ["กลไกการถ่ายเทความร้อนหลักในเครื่องแลกเปลี่ยนความร้อนชนิดที่มีผนังกั้นระหว่างของไหลคือข้อใด",["การนำความร้อน (Conduction) เพียงอย่างเดียว","การพาความร้อน (Convection) เพียงอย่างเดียว","การแผ่รังสีความร้อน (Radiation) เพียงอย่างเดียว","การนำความร้อน (Conduction) และการพาความร้อน (Convection)"],3],
+  ["หากเครื่องแลกเปลี่ยนความร้อนทำงานในสภาวะคงตัวและไม่มีการสูญเสียความร้อนสู่สิ่งแวดล้อม ข้อใดถูกต้อง",["อุณหภูมิทางออกของของไหลทั้งสองต้องเท่ากัน","อัตราการไหลของของไหลทั้งสองต้องเท่ากัน","อัตราความร้อนที่ของไหลร้อนสูญเสียเท่ากับอัตราความร้อนที่ของไหลเย็นได้รับ","การเปลี่ยนแปลงอุณหภูมิของของไหลทั้งสองต้องเท่ากัน"],2],
+  ["หากเกิดคราบสะสม (Fouling) บนพื้นผิวถ่ายเทความร้อน จะส่งผลต่อเครื่องแลกเปลี่ยนความร้อนอย่างไร",["ความต้านทานความร้อนลดลง","สัมประสิทธิ์การถ่ายเทความร้อนรวม (U) เพิ่มขึ้น","ความต้านทานความร้อนเพิ่มขึ้น และความสามารถในการถ่ายเทความร้อนลดลง","ไม่มีผลต่อการถ่ายเทความร้อน"],2],
+  ["ค่า UA ของเครื่องแลกเปลี่ยนความร้อนมีความหมายอย่างไร",["ความสามารถโดยรวมในการถ่ายเทความร้อนของเครื่องแลกเปลี่ยนความร้อน","ความต้านทานความร้อนรวมของระบบ","อัตราการสูญเสียความร้อนสู่สิ่งแวดล้อม","ความแตกต่างของอุณหภูมิระหว่างของไหลร้อนและของไหลเย็น"],0]
+ ]},
+ {title:"ระบบไอน้ำ (Steam and Steam table)", qs:[
+  ["หน้าที่หลักของสตีมแทรป (Steam trap) คือข้อใด",["เพิ่มความดันไอน้ำก่อนเข้าอุปกรณ์","ระบายคอนเดนเสทและอากาศออก โดยกักไอน้ำไว้ในระบบ","ลดอุณหภูมิของไอร้อนยิ่งยวด","ควบคุมปริมาณไอน้ำที่จ่ายเข้า Reboiler"],1],
+  ["Reboiler ได้รับพลังงานส่วนใหญ่จากไอน้ำในรูปแบบใด",["ความร้อนแฝง ขณะไอน้ำควบแน่นเป็นน้ำ","ความร้อนสัมผัส ขณะไอน้ำเย็นตัวลง","พลังงานจลน์จากความเร็วของไอน้ำ","ความร้อนจากคอนเดนเสทที่ไหลออก"],0],
+  ["ไอน้ำชนิดใดเหมาะที่สุดสำหรับให้ความร้อนใน Reboiler และเครื่องแลกเปลี่ยนความร้อน",["ไอน้ำเปียก (Wet steam)","ไอน้ำร้อนยิ่งยวด (Superheated steam)","ไอน้ำอิ่มตัวแห้ง (Saturated steam)","น้ำร้อนอิ่มตัว (Saturated water)"],2],
+  ["การโบลว์ดาวน์ (Blowdown) หม้อไอน้ำทำเพื่อวัตถุประสงค์ใด",["เพิ่มความดันไอน้ำให้สูงขึ้น","ไล่อากาศออกจากท่อจ่ายไอน้ำ","ลดอุณหภูมิไอเสียที่ออกปล่อง","ควบคุมปริมาณสารละลาย (TDS) และตะกอนในน้ำหม้อไอน้ำ"],3],
+  ["สาเหตุหลักของ Water hammer ในท่อไอน้ำคือข้อใด",["ฉนวนหุ้มท่อหนาเกินไป","คอนเดนเสทค้างในท่อ แล้วถูกไอที่วิ่งเร็วดันเป็นก้อนน้ำไปกระแทก","ไอน้ำในท่อเป็นไอร้อนยิ่งยวด","ใช้สตีมแทรปหลายชนิดในระบบเดียวกัน"],1]
+ ]}
+];
+
+
 const L = ["ก","ข","ค","ง"];
-const qs = document.getElementById("qs");
-QUESTIONS.forEach((it,i)=>{
-  const d = document.createElement("div");
-  d.className="card q"; d.id="q"+i;
-  d.innerHTML = `<span class="qn">ข้อ ${i+1}</span><p class="qt">${it.q}</p>` +
-    it.o.map((t,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span><b>${L[j]}.</b> ${t}</span></label>`).join("");
-  qs.appendChild(d);
-});
+const ALL = [];
+SECTIONS.forEach((s,si)=>s.qs.forEach(q=>ALL.push({sec:si,q:q[0],o:q[1],a:q[2]})));
+const N = ALL.length;
 const form = document.getElementById("form");
-function answered(){return QUESTIONS.filter((_,i)=>form["q"+i].value!=="").length}
-form.addEventListener("change",()=>{
-  const n=answered();
-  document.getElementById("ptxt").textContent=`ตอบแล้ว ${n} / ${QUESTIONS.length} ข้อ`;
-  document.getElementById("pbar").style.width=(n/QUESTIONS.length*100)+"%";
-  QUESTIONS.forEach((_,i)=>{if(form["q"+i].value!=="")document.getElementById("q"+i).classList.remove("missing")});
+const qsEl = document.getElementById("qs");
+const DRAFT = "bbgi_quiz_draft_v1";
+
+let n = 0;
+SECTIONS.forEach((s,si)=>{
+  const h = document.createElement("div");
+  h.className="sec"; h.innerHTML=`เรื่องที่ ${si+1}: ${s.title} <span>${s.qs.length} ข้อ</span>`;
+  qsEl.appendChild(h);
+  s.qs.forEach(()=>{
+    const it=ALL[n]; const i=n++;
+    const d=document.createElement("div"); d.className="card q"; d.id="q"+i;
+    d.innerHTML=`<span class="qn">ข้อ ${i+1}</span><p class="qt">${it.q}</p>`+
+      it.o.map((t,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span><b>${L[j]}.</b> ${t}</span></label>`).join("");
+    qsEl.appendChild(d);
+  });
 });
-let summary="";
+
+const val = i => form["q"+i].value;
+function progress(){
+  const c = ALL.filter((_,i)=>val(i)!=="").length;
+  document.getElementById("ptxt").textContent=`ตอบแล้ว ${c} / ${N} ข้อ · ใช้เวลา ${fmt(elapsed())}`;
+  document.getElementById("pbar").style.width=(c/N*100)+"%";
+}
+let t0=Date.now(), frozen=null;
+const elapsed=()=>frozen??Math.floor((Date.now()-t0)/1000);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+setInterval(progress,1000);
+
+// บันทึกร่างอัตโนมัติ กันรีเฟรชแล้วคำตอบหาย
+function saveDraft(){
+  try{
+    localStorage.setItem(DRAFT,JSON.stringify({
+      t0, type:form.type.value, name:document.getElementById("name").value, dept:document.getElementById("dept").value,
+      ans:ALL.map((_,i)=>val(i))}));
+  }catch(_){}
+}
+function loadDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem(DRAFT)||"null"); if(!d)return;
+    t0=d.t0||t0;
+    if(d.type){const r=[...form.type].find(x=>x.value===d.type); if(r)r.checked=true;}
+    document.getElementById("name").value=d.name||""; document.getElementById("dept").value=d.dept||"";
+    (d.ans||[]).forEach((v,i)=>{ if(v!==""){const r=form["q"+i][+v]; if(r)r.checked=true;} });
+  }catch(_){}
+}
+loadDraft(); progress();
+
+form.addEventListener("input",()=>{
+  ALL.forEach((_,i)=>{if(val(i)!=="")document.getElementById("q"+i).classList.remove("missing")});
+  progress(); saveDraft();
+});
+
+let payload=null;
 form.addEventListener("submit",e=>{
   e.preventDefault();
-  const missing=QUESTIONS.map((_,i)=>i).filter(i=>form["q"+i].value==="");
   const err=document.getElementById("err");
+  const name=document.getElementById("name").value.trim(), dept=document.getElementById("dept").value.trim(), type=form.type.value;
+  if(!type||!name||!dept){
+    err.textContent="กรุณาเลือกประเภทการทดสอบ และกรอกชื่อ–นามสกุล กับหน่วยงานให้ครบ"; err.style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"}); return;
+  }
+  const missing=ALL.map((_,i)=>i).filter(i=>val(i)==="");
   if(missing.length){
     missing.forEach(i=>document.getElementById("q"+i).classList.add("missing"));
-    err.style.display="block";
-    document.getElementById("q"+missing[0]).scrollIntoView({behavior:"smooth",block:"center"});
-    return;
+    err.textContent=`ยังตอบไม่ครบ เหลืออีก ${missing.length} ข้อ (ข้อที่ยังไม่ได้ตอบถูกไฮไลต์ไว้)`; err.style.display="block";
+    document.getElementById("q"+missing[0]).scrollIntoView({behavior:"smooth",block:"center"}); return;
   }
-  err.style.display="none";
-  let score=0, picks=[];
-  QUESTIONS.forEach((it,i)=>{
-    const v=+form["q"+i].value; if(v===it.a)score++; picks.push(L[v]);
-  });
-  const name=document.getElementById("name").value.trim()||"-";
-  const dept=document.getElementById("dept").value.trim()||"-";
-  const now=new Date().toLocaleString("th-TH");
-  const pct=Math.round(score/QUESTIONS.length*100);
+  err.style.display="none"; frozen=elapsed();
+
+  let score=0; const secScore=SECTIONS.map(()=>0); const picks=[];
+  ALL.forEach((it,i)=>{const v=+val(i); picks.push(L[v]); if(v===it.a){score++;secScore[it.sec]++;}});
+  const pct=Math.round(score/N*1000)/10;
+
+  payload={
+    SubmissionID:(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)),
+    "ประเภทการทดสอบ":type,"ชื่อ-นามสกุล":name,"หน่วยงาน":dept,
+    "คะแนน":score,"เต็ม":N,"เปอร์เซ็นต์":pct
+  };
+  SECTIONS.forEach((s,si)=>payload["คะแนน: "+s.title]=`${secScore[si]}/${s.qs.length}`);
+  payload["เวลาที่ใช้ (นาที:วินาที)"]=fmt(frozen);
+  picks.forEach((p,i)=>payload["ข้อ "+(i+1)]=p);
+
+  document.getElementById("rtype").textContent="ผลการทดสอบ"+type;
   document.getElementById("sc").textContent=score;
+  document.getElementById("tot").textContent=" / "+N;
   document.getElementById("pc").textContent=pct+"%";
-  document.getElementById("who").textContent=`${name} · ${dept} · ${now}`;
-  document.getElementById("sheet").innerHTML="คำตอบที่เลือก: "+picks.map((p,i)=>`ข้อ ${i+1} = ${p}`).join(" , ");
-  document.getElementById("sheet").style.display="block";
-  summary=`Pre-test Cooling Tower BBGI\nชื่อ: ${name}\nแผนก: ${dept}\nวันที่: ${now}\nคะแนน: ${score}/5 (${pct}%)\nคำตอบ: ${picks.map((p,i)=>`${i+1}${p}`).join(" ")}`;
-  if(SCRIPT_URL){
-    const payload={"ชื่อ-นามสกุล":name,"แผนก":dept,"คะแนน":score,"เต็ม":QUESTIONS.length,"เปอร์เซ็นต์":pct};
-    picks.forEach((p,i)=>payload["ข้อ "+(i+1)]=p);
-    const st=document.getElementById("sent"); st.textContent="กำลังบันทึกผล…";
-    fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
-      .then(r=>r.json()).then(j=>{st.textContent=j.ok?"บันทึกผลลง Google Sheet เรียบร้อย ✓":"บันทึกไม่สำเร็จ: "+j.error;st.style.color=j.ok?"#1f7a4d":"#b3261e"})
-      .catch(()=>{st.textContent="บันทึกไม่สำเร็จ กรุณาแจ้งวิทยากร";st.style.color="#b3261e"});
+  document.getElementById("who").textContent=`${name} · ${dept} · ใช้เวลา ${fmt(frozen)}`+(frozen>TIME_LIMIT_MIN*60?" (เกินเวลา "+TIME_LIMIT_MIN+" นาที)":"");
+  document.getElementById("sub").innerHTML=SECTIONS.map((s,si)=>`<tr><td>เรื่องที่ ${si+1}: ${s.title}</td><td>${secScore[si]} / ${s.qs.length}</td></tr>`).join("");
+  if(SHOW_ANSWERS){
+    document.getElementById("review").innerHTML="<b>เฉลย</b>"+ALL.map((it,i)=>{
+      const ok=+val(i)===it.a;
+      return `<div class="rv"><b>ข้อ ${i+1}</b> ${ok?'<span class="y">ถูก</span>':'<span class="n">ผิด</span>'} · คำตอบที่ถูก: ${L[it.a]}. ${it.o[it.a]}</div>`;
+    }).join("");
   }
   form.style.display="none"; document.getElementById("prog").style.display="none";
-  const r=document.getElementById("result"); r.style.display="block";
+  document.getElementById("result").style.display="block";
   window.scrollTo({top:0,behavior:"smooth"});
+  send();
 });
-document.getElementById("copy").onclick=async e=>{
-  try{await navigator.clipboard.writeText(summary);e.target.textContent="คัดลอกแล้ว ✓"}catch(_){prompt("คัดลอกข้อความนี้",summary)}
-};
+
+function send(){
+  const st=document.getElementById("sent"), rb=document.getElementById("retry");
+  rb.style.display="none";
+  if(!SCRIPT_URL){st.textContent="ยังไม่ได้ตั้งค่า SCRIPT_URL จึงไม่ได้บันทึกผลลง Google Sheet";st.style.color="#b3261e";return;}
+  st.textContent="กำลังบันทึกผล…"; st.style.color="";
+  fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(r=>r.json())
+    .then(j=>{
+      if(j.ok){st.textContent="บันทึกผลลง Google Sheet เรียบร้อย ✓";st.style.color="#1f7a4d";try{localStorage.removeItem(DRAFT)}catch(_){}}
+      else throw new Error(j.error||"unknown");
+    })
+    .catch(()=>{st.textContent="บันทึกผลไม่สำเร็จ กรุณากด \"ลองส่งผลอีกครั้ง\" (ไม่ต้องกลัวข้อมูลซ้ำ)";st.style.color="#b3261e";rb.style.display="";});
+}
+document.getElementById("retry").onclick=send;
 </script>
 </body>
 </html>
