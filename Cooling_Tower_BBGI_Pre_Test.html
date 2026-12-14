@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-test: Cooling Tower – BBGI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1f7a4d; --green-d:#14583a; --green-l:#e8f4ed;
+    --ink:#1d2a24; --muted:#5d6b64; --line:#d9e2dc; --bg:#f4f7f5; --warn:#b3261e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans Thai","Sarabun","Tahoma",sans-serif;line-height:1.6;font-size:17px}
+  header{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;padding:28px 20px 56px}
+  .wrap{max-width:780px;margin:0 auto}
+  header .tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:99px;font-size:14px;font-weight:600;letter-spacing:.5px}
+  header h1{margin:10px 0 4px;font-size:28px;line-height:1.3}
+  header p{margin:0;opacity:.9}
+  main{margin-top:-34px;padding:0 16px 60px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 2px 8px rgba(20,60,40,.05)}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:600px){.info{grid-template-columns:1fr}}
+  label.f{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  input[type=text]:focus{outline:2px solid var(--green);border-color:var(--green)}
+  .progress{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}
+  .bar{height:8px;background:var(--green-l);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+  .ptxt{font-size:13px;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
+  .q.missing{border-color:var(--warn);box-shadow:0 0 0 2px rgba(179,38,30,.15)}
+  .qn{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:14px;border-radius:6px;padding:0 9px;margin-bottom:8px}
+  .qt{font-weight:600;margin:0 0 12px}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;transition:.12s}
+  .opt:hover{background:var(--green-l)}
+  .opt input{margin-top:6px;accent-color:var(--green);width:18px;height:18px;flex:none}
+  .opt:has(input:checked){background:var(--green-l);border-color:var(--green)}
+  .opt b{color:var(--green-d);min-width:20px}
+  button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 26px;cursor:pointer}
+  .primary{background:var(--green);color:#fff}.primary:hover{background:var(--green-d)}
+  .ghost{background:#fff;color:var(--green-d);border:1px solid var(--green)}
+  .err{color:var(--warn);font-weight:600;margin:0 0 10px;display:none}
+  #result{display:none;text-align:center}
+  .score{font-size:64px;font-weight:700;color:var(--green);line-height:1}
+  .score small{font-size:24px;color:var(--muted);font-weight:500}
+  .pct{font-size:20px;margin:6px 0 4px;font-weight:600}
+  .note{color:var(--muted);font-size:15px}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  #sheet{display:none;text-align:left;margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;font-size:15px}
+  @media print{header,.progress,.actions,#form{display:none!important}body{background:#fff}#result{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">PRE-TEST</span>
+    <h1>แบบทดสอบก่อนอบรม: ความรู้เรื่อง Cooling Tower</h1>
+    <p>การอบรม Cooling Tower สำหรับบุคลากรโรงงาน BBGI</p>
+  </div>
+</header>
+
+<div class="progress" id="prog"><div class="wrap">
+  <div class="ptxt"><span>ความคืบหน้า</span><span id="ptxt">ตอบแล้ว 0 / 5 ข้อ</span></div>
+  <div class="bar"><i id="pbar"></i></div>
+</div></div>
+
+<main><div class="wrap">
+<form id="form" novalidate>
+  <div class="card">
+    <div class="info">
+      <div><label class="f" for="name">ชื่อ-นามสกุล</label><input type="text" id="name" placeholder="เช่น สมชาย ใจดี"></div>
+      <div><label class="f" for="dept">แผนก / ฝ่าย</label><input type="text" id="dept" placeholder="เช่น Utilities"></div>
+    </div>
+    <p class="note" style="margin:14px 0 0">คำชี้แจง: เลือกคำตอบที่ถูกต้องที่สุดเพียง 1 ข้อ ต่อ 1 คำถาม (ทั้งหมด 5 ข้อ ข้อละ 1 คะแนน) แบบทดสอบนี้ใช้วัดพื้นฐานความรู้ก่อนอบรมเท่านั้น</p>
+  </div>
+
+  <div id="qs"></div>
+
+  <p class="err" id="err">กรุณาตอบให้ครบทุกข้อก่อนส่งคำตอบ (ข้อที่ยังไม่ได้ตอบถูกไฮไลต์ไว้)</p>
+  <button type="submit" class="primary">ส่งคำตอบ</button>
+</form>
+
+<section class="card" id="result">
+  <div class="note">ผลการทำแบบทดสอบก่อนอบรม</div>
+  <div class="score"><span id="sc">0</span><small> / 5</small></div>
+  <div class="pct" id="pc"></div>
+  <p class="note" id="who"></p>
+  <p class="note">ขอบคุณที่ทำแบบทดสอบ ผลนี้จะถูกนำไปเปรียบเทียบกับแบบทดสอบหลังอบรม (Post-test)<br>เฉลยจะอธิบายในระหว่างการอบรม</p>
+  <div class="actions">
+    <button class="primary" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+    <button class="ghost" id="copy">คัดลอกผล</button>
+    <button class="ghost" onclick="location.reload()">ทำใหม่</button>
+  </div>
+  <div id="sheet"></div>
+</section>
+</div></main>
+
+<script>
+const QUESTIONS = [
+  {q:"อุณหภูมิใดเป็นตัวแปรสำคัญที่ใช้บ่งชี้ขีดจำกัดต่ำสุดทางทฤษฎีของอุณหภูมิน้ำเย็นออกจาก Cooling Tower",
+   o:["Dry-bulb Temperature (DBT)","Wet-bulb Temperature (WBT)","Dew-point Temperature (DPT)","อุณหภูมิน้ำร้อนขาเข้า"],a:1},
+  {q:"Cooling Tower มีอุณหภูมิน้ำร้อนขาเข้า 40°C น้ำเย็นขาออก 30°C และ WBT = 26°C ค่า Cooling Approach เท่ากับเท่าใด",
+   o:["4°C","10°C","14°C","66.7%"],a:0},
+  {q:"หาก Cooling Tower มีค่า COC = 4 หมายความว่าอย่างไร",
+   o:["น้ำสามารถหมุนเวียนได้เพียง 4 รอบ","ต้องระบายน้ำทิ้งทุก 4 ชั่วโมง","น้ำระเหยออกไป 4% ของน้ำทั้งหมด","ความเข้มข้นสารละลายในน้ำหมุนเวียนเป็นประมาณ 4 เท่าของน้ำเติม"],a:3},
+  {q:"หากอัตราการไหลของน้ำ (L) คงที่ แต่เพิ่มอัตราการไหลของอากาศ (G) ผ่าน Cooling Tower ข้อใดถูกต้องที่สุด",
+   o:["ค่า L/G เพิ่มขึ้น และอุณหภูมิน้ำเย็นออกมีแนวโน้มสูงขึ้น","ค่า L/G ลดลง และอุณหภูมิน้ำเย็นออกมีแนวโน้มลดลง","ค่า L/G ไม่เปลี่ยนแปลง เพราะอัตราการไหลของน้ำคงที่","ค่า L/G ลดลง แต่ไม่มีผลต่อการระบายความร้อนของ Cooling Tower"],a:1},
+  {q:"หาก Cooling Tower มีการสะสมของตะกรัน (Scaling) บน Fill มากขึ้น ผลกระทบที่อาจเกิดขึ้นคือข้อใด",
+   o:["ช่วยเพิ่มประสิทธิภาพการถ่ายเทความร้อน เพราะเพิ่มพื้นที่ผิวของ Fill","ทำให้อัตราการระเหยของน้ำเพิ่มขึ้นเสมอ","ทำให้ความต้านทานการไหลของอากาศเพิ่มขึ้น และประสิทธิภาพการระบายความร้อนมีแนวโน้มลดลง","ทำให้ค่า Wet-bulb Temperature ของอากาศภายนอกสูงขึ้น"],a:2}
+];
+const L = ["ก","ข","ค","ง"];
+const qs = document.getElementById("qs");
+QUESTIONS.forEach((it,i)=>{
+  const d = document.createElement("div");
+  d.className="card q"; d.id="q"+i;
+  d.innerHTML = `<span class="qn">ข้อ ${i+1}</span><p class="qt">${it.q}</p>` +
+    it.o.map((t,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span><b>${L[j]}.</b> ${t}</span></label>`).join("");
+  qs.appendChild(d);
+});
+const form = document.getElementById("form");
+function answered(){return QUESTIONS.filter((_,i)=>form["q"+i].value!=="").length}
+form.addEventListener("change",()=>{
+  const n=answered();
+  document.getElementById("ptxt").textContent=`ตอบแล้ว ${n} / ${QUESTIONS.length} ข้อ`;
+  document.getElementById("pbar").style.width=(n/QUESTIONS.length*100)+"%";
+  QUESTIONS.forEach((_,i)=>{if(form["q"+i].value!=="")document.getElementById("q"+i).classList.remove("missing")});
+});
+let summary="";
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const missing=QUESTIONS.map((_,i)=>i).filter(i=>form["q"+i].value==="");
+  const err=document.getElementById("err");
+  if(missing.length){
+    missing.forEach(i=>document.getElementById("q"+i).classList.add("missing"));
+    err.style.display="block";
+    document.getElementById("q"+missing[0]).scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  err.style.display="none";
+  let score=0, picks=[];
+  QUESTIONS.forEach((it,i)=>{
+    const v=+form["q"+i].value; if(v===it.a)score++; picks.push(L[v]);
+  });
+  const name=document.getElementById("name").value.trim()||"-";
+  const dept=document.getElementById("dept").value.trim()||"-";
+  const now=new Date().toLocaleString("th-TH");
+  const pct=Math.round(score/QUESTIONS.length*100);
+  document.getElementById("sc").textContent=score;
+  document.getElementById("pc").textContent=pct+"%";
+  document.getElementById("who").textContent=`${name} · ${dept} · ${now}`;
+  document.getElementById("sheet").innerHTML="คำตอบที่เลือก: "+picks.map((p,i)=>`ข้อ ${i+1} = ${p}`).join(" , ");
+  document.getElementById("sheet").style.display="block";
+  summary=`Pre-test Cooling Tower BBGI\nชื่อ: ${name}\nแผนก: ${dept}\nวันที่: ${now}\nคะแนน: ${score}/5 (${pct}%)\nคำตอบ: ${picks.map((p,i)=>`${i+1}${p}`).join(" ")}`;
+  form.style.display="none"; document.getElementById("prog").style.display="none";
+  const r=document.getElementById("result"); r.style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("copy").onclick=async e=>{
+  try{await navigator.clipboard.writeText(summary);e.target.textContent="คัดลอกแล้ว ✓"}catch(_){prompt("คัดลอกข้อความนี้",summary)}
+};
+</script>
+</body>
+</html>
