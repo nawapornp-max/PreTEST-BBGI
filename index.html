@@ -140,6 +140,8 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyONkdAugQFm-PnxGyxsNkWUuO3gdwUCPIRHqIY7cP6aZq7_Tb7e1XQNhcVFKocRRns/exec";
 // true = แสดงเฉลยหลังส่งคำตอบ (แนะนำ false สำหรับ Pre-test)
 const SHOW_ANSWERS = false;
+// true = แยกหัวข้อเรื่องและแสดงคะแนนรายหมวด / false = เรียงรวมกันทั้งหมด ไม่แบ่งหัวข้อ
+const GROUP_BY_SECTION = false;
 const TIME_LIMIT_MIN = 20;
 /* ========================================== */
 
@@ -195,9 +197,11 @@ const DRAFT = "bbgi_quiz_draft_v1";
 
 let n = 0;
 SECTIONS.forEach((s,si)=>{
-  const h = document.createElement("div");
-  h.className="sec"; h.innerHTML=`เรื่องที่ ${si+1}: ${s.title} <span>${s.qs.length} ข้อ</span>`;
-  qsEl.appendChild(h);
+  if(GROUP_BY_SECTION){
+    const h = document.createElement("div");
+    h.className="sec"; h.innerHTML=`เรื่องที่ ${si+1}: ${s.title} <span>${s.qs.length} ข้อ</span>`;
+    qsEl.appendChild(h);
+  }
   s.qs.forEach(()=>{
     const it=ALL[n]; const i=n++;
     const d=document.createElement("div"); d.className="card q"; d.id="q"+i;
@@ -268,7 +272,7 @@ form.addEventListener("submit",e=>{
     "ประเภทการทดสอบ":type,"ชื่อ-นามสกุล":name,"หน่วยงาน":dept,
     "คะแนน":score,"เต็ม":N,"เปอร์เซ็นต์":pct
   };
-  SECTIONS.forEach((s,si)=>payload["คะแนน: "+s.title]=`${secScore[si]}/${s.qs.length}`);
+  if(GROUP_BY_SECTION) SECTIONS.forEach((s,si)=>payload["คะแนน: "+s.title]=`${secScore[si]}/${s.qs.length}`);
   payload["เวลาที่ใช้ (นาที:วินาที)"]=fmt(frozen);
   picks.forEach((p,i)=>payload["ข้อ "+(i+1)]=p);
 
@@ -277,7 +281,7 @@ form.addEventListener("submit",e=>{
   document.getElementById("tot").textContent=" / "+N;
   document.getElementById("pc").textContent=pct+"%";
   document.getElementById("who").textContent=`${name} · ${dept} · ใช้เวลา ${fmt(frozen)}`+(frozen>TIME_LIMIT_MIN*60?" (เกินเวลา "+TIME_LIMIT_MIN+" นาที)":"");
-  document.getElementById("sub").innerHTML=SECTIONS.map((s,si)=>`<tr><td>เรื่องที่ ${si+1}: ${s.title}</td><td>${secScore[si]} / ${s.qs.length}</td></tr>`).join("");
+  document.getElementById("sub").innerHTML=!GROUP_BY_SECTION?"":SECTIONS.map((s,si)=>`<tr><td>เรื่องที่ ${si+1}: ${s.title}</td><td>${secScore[si]} / ${s.qs.length}</td></tr>`).join("");
   if(SHOW_ANSWERS){
     document.getElementById("review").innerHTML="<b>เฉลย</b>"+ALL.map((it,i)=>{
       const ok=+val(i)===it.a;
